@@ -5,7 +5,7 @@
 title: blank # the website title (if blank, full name will be used instead)
 first_name: Chi-Chih
 chinese_name: 張機智
-middle_name: 
+middle_name:
 last_name: Chang
 email: cc2869@cornell.edu
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
@@ -15,7 +15,7 @@ footer_text: >
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: Chi-Chih Chang, Cornell, LLM inference, model compression, machine learning systems # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: cornell_seal_simple_web_b31b1b.png  # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: cornell_seal_simple_web_b31b1b.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
 url: https://shadowpa0327.github.io # the base hostname & protocol for your site
 baseurl:
@@ -133,8 +133,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name:  # blog_name will be displayed in your blog page
-blog_description: 
+blog_name: # blog_name will be displayed in your blog page
+blog_description:
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 

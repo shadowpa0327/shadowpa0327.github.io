@@ -1,6 +1,11 @@
 ---
 ---
-<div class="row"{% if entry.topics %} data-topics="{{ entry.topics }}"{% endif %}>
+<div
+  class="row"
+  {% if entry.topics %}
+    data-topics="{{ entry.topics }}"
+  {% endif %}
+>
   {% assign has_preview = false %}
   {% if site.enable_publication_thumbnails and entry.preview != blank %}
     {% assign has_preview = true %}
@@ -165,7 +170,10 @@
     {% assign entrytype_text = entrytype | strip_html | strip %}
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
     <div class="periodical">
-      {% if entry.abbr %}<span class="venue-short">{{ entry.abbr }}</span><span class="venue-sep"> · </span>{% endif %}{{ periodical | strip }}
+      {% if entry.abbr -%}
+        <span class="venue-short">{{ entry.abbr }}</span><span class="venue-sep"> · </span>
+      {%- endif -%}
+      {{- periodical | strip }}
     </div>
     <div class="periodical">
       {{ entry.note | strip }}
@@ -179,7 +187,9 @@
         </button>
       {% endif %}
       {% if entry.abstract %}
-        <button type="button" aria-expanded="false" aria-controls="abstract-{{ entry.key }}"><i class="fa-solid fa-align-left" aria-hidden="true"></i>Abstract</button>
+        <button type="button" aria-expanded="false" aria-controls="abstract-{{ entry.key }}">
+          <i class="fa-solid fa-align-left" aria-hidden="true"></i>Abstract
+        </button>
       {% endif %}
       {% if entry.doi %}
         <a class="paper-source" href="https://doi.org/{{ entry.doi }}"><i class="ai ai-doi" aria-hidden="true"></i>DOI</a>
@@ -209,7 +219,9 @@
         {% endif %}
       {% endif %}
       {% if entry.video and site.enable_video_embedding %}
-        <button type="button" aria-expanded="false" aria-controls="video-{{ entry.key }}"><i class="fa-solid fa-play" aria-hidden="true"></i>Video</button>
+        <button type="button" aria-expanded="false" aria-controls="video-{{ entry.key }}">
+          <i class="fa-solid fa-play" aria-hidden="true"></i>Video
+        </button>
       {% elsif entry.video %}
         <a href="{{ entry.video }}"><i class="fa-solid fa-play" aria-hidden="true"></i>Video</a>
       {% endif %}
@@ -237,7 +249,9 @@
         <a href="{{ entry.website }}"><i class="fa-solid fa-globe" aria-hidden="true"></i>Website</a>
       {% endif %}
       {% if entry.bibtex_show %}
-        <button type="button" aria-expanded="false" aria-controls="bibtex-{{ entry.key }}"><i class="fa-solid fa-quote-right" aria-hidden="true"></i>BibTeX</button>
+        <button type="button" aria-expanded="false" aria-controls="bibtex-{{ entry.key }}">
+          <i class="fa-solid fa-quote-right" aria-hidden="true"></i>BibTeX
+        </button>
       {% endif %}
     </div>
     {% if site.enable_publication_badges %}
@@ -344,7 +358,7 @@
       <div id="bibtex-{{ entry.key }}" class="bibtex hidden">
         {% highlight bibtex %}
         {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+      {% endhighlight %}
       </div>
     {% endif %}
 

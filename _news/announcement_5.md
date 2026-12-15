@@ -5,5 +5,6 @@ inline: true
 related_posts: false
 top: false
 ---
-:tada:  **<span style="color:red">Paper Accepted</span>** <br/>
+
+:tada: **<span style="color:red">Paper Accepted</span>** <br/>
 [xKV](https://arxiv.org/abs/2503.18893) is accepted to [ICML 2026](https://icml.cc/).

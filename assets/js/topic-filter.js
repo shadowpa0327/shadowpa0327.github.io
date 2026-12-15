@@ -7,7 +7,9 @@ const papers = [...document.querySelectorAll(".publications ol.bibliography > li
   item,
   topics: item.querySelector("[data-topics]")?.dataset.topics.split(/\s+/) || [],
   text: [...item.querySelectorAll(".title, .author, .periodical")]
-    .map((field) => field.textContent).join(" ").toLowerCase(),
+    .map((field) => field.textContent)
+    .join(" ")
+    .toLowerCase(),
 }));
 
 function updatePapers() {

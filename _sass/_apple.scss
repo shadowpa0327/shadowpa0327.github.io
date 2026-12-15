@@ -61,7 +61,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6, .post-title {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.post-title {
   font-family: $font-display;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -77,7 +83,8 @@ a {
 }
 
 // Bold text inside a link keeps the link color (template forces strong to text color).
-a strong, a b {
+a strong,
+a b {
   color: inherit;
 }
 
@@ -96,7 +103,9 @@ a strong, a b {
     font-weight: 600;
     letter-spacing: -0.01em;
 
-    .font-weight-bold { font-weight: 600 !important; }
+    .font-weight-bold {
+      font-weight: 600 !important;
+    }
   }
 
   .navbar-nav .nav-item .nav-link {
@@ -120,9 +129,13 @@ html[data-theme="dark"] .navbar {
   background-color: rgba(22, 22, 23, 0.8) !important;
   border-bottom-color: rgba(255, 255, 255, 0.1);
 
-  .navbar-nav .nav-item .nav-link { color: rgba(255, 255, 255, 0.8); }
+  .navbar-nav .nav-item .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+  }
   .navbar-nav .nav-item .nav-link:hover,
-  .navbar-nav .nav-item.active > .nav-link { color: #fff; }
+  .navbar-nav .nav-item.active > .nav-link {
+    color: #fff;
+  }
 }
 
 // ------------------------------------------------------------- about page ---
@@ -176,7 +189,9 @@ html[data-theme="dark"] .navbar {
       &:hover {
         text-decoration: none;
 
-        i::before { color: var(--global-text-color); }
+        i::before {
+          color: var(--global-text-color);
+        }
       }
     }
   }
@@ -195,7 +210,10 @@ html[data-theme="dark"] .navbar {
   margin-top: 3.25rem;
   margin-bottom: 1rem;
 
-  a, a:hover { text-decoration: none; }
+  a,
+  a:hover {
+    text-decoration: none;
+  }
 }
 
 .post article ul li::marker {
@@ -231,16 +249,24 @@ html[data-theme="dark"] .navbar {
       color: var(--global-text-color-light);
       font-size: 0.88rem;
 
-      em { color: var(--global-text-color); font-style: normal; font-weight: 600; }
+      em {
+        color: var(--global-text-color);
+        font-style: normal;
+        font-weight: 600;
+      }
 
-      a { border-bottom: none !important; }
+      a {
+        border-bottom: none !important;
+      }
     }
 
     .periodical {
       color: var(--global-text-color-light);
       font-size: 0.88rem;
 
-      em { color: var(--global-text-color-light); }
+      em {
+        color: var(--global-text-color-light);
+      }
 
       .venue-short {
         font-style: normal;
@@ -291,9 +317,13 @@ html[data-theme="dark"] .navbar {
     background: $apple-fill;
     color: $apple-text;
     cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
 
-    &:hover { background: $apple-fill-hover; }
+    &:hover {
+      background: $apple-fill-hover;
+    }
 
     &.active {
       background: $apple-text;
@@ -337,17 +367,24 @@ html[data-theme="dark"] {
     background: $dark-fill;
     color: $dark-text;
 
-    &:hover { background: $dark-fill-hover; }
-    &.active { background: $dark-text; color: #000; }
+    &:hover {
+      background: $dark-fill-hover;
+    }
+    &.active {
+      background: $dark-text;
+      color: #000;
+    }
   }
 
   .topics .topic-chip {
     background: $dark-fill;
     color: $dark-secondary;
 
-    &:hover { background: $dark-fill-hover; color: $dark-text; }
+    &:hover {
+      background: $dark-fill-hover;
+      color: $dark-text;
+    }
   }
-
 }
 
 // ----------------------------------------------------------------- footer ---
@@ -360,7 +397,9 @@ footer.fixed-bottom {
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
 
-  a { color: var(--global-footer-link-color); }
+  a {
+    color: var(--global-footer-link-color);
+  }
 }
 
 // ------------------------------------------------------------- refinements ---
@@ -379,7 +418,10 @@ footer.fixed-bottom {
     color: var(--global-text-color-light);
     cursor: pointer;
 
-    &:hover { color: var(--global-text-color); text-decoration: underline; }
+    &:hover {
+      color: var(--global-text-color);
+      text-decoration: underline;
+    }
   }
 }
 
@@ -399,6 +441,10 @@ footer.fixed-bottom {
 }
 
 // Less dead space between the header block and "About me".
-.post > br { display: none; }
+.post > br {
+  display: none;
+}
 
-.post article > h2:first-of-type { margin-top: 2.5rem; }
+.post article > h2:first-of-type {
+  margin-top: 2.5rem;
+}

@@ -4,7 +4,11 @@ layout: default
 <div class="research-home">
   <header class="intro">
     <div class="identity">
-      <h1>{{ site.first_name }} {{ site.last_name }} <span lang="zh-Hant">{{ site.chinese_name }}</span></h1>
+      <h1>
+        {{ site.first_name }}
+        {{ site.last_name }}
+        <span lang="zh-Hant">{{ site.chinese_name }}</span>
+      </h1>
     </div>
     <div class="portrait">
       {% assign portrait = page.profile.image | prepend: 'assets/img/' %}
@@ -16,7 +20,9 @@ layout: default
       {% if page.social %}
         <div class="profiles">
           <a href="mailto:{{ site.email | encode_email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
-          <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+          <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"
+            ><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a
+          >
           <a href="https://github.com/{{ site.github_username }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
           <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
         </div>
