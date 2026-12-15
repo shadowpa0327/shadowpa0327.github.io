@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% assign linkedin_url = site.linkedin_username | prepend: 'https://www.linkedin.com/in/' %}
 <div class="research-home">
   <header class="intro">
     <div class="identity">
@@ -24,7 +25,7 @@ layout: default
             ><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a
           >
           <a href="https://github.com/{{ site.github_username }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
-          <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+          <a href="{{ linkedin_url }}"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
         </div>
       {% endif %}
     </div>
