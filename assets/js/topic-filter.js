@@ -3,17 +3,21 @@ const query = document.querySelector("#paper-query");
 const buttons = [...document.querySelectorAll(".topic-filter .topic-btn")];
 const count = document.querySelector("#paper-count");
 const clear = document.querySelector("#clear-filters");
-const papers = [...document.querySelectorAll(".publications ol.bibliography > li")].map((item) => ({
-  item,
-  topics: item.querySelector("[data-topics]")?.dataset.topics.split(/\s+/) || [],
-  text: [...item.querySelectorAll(".title, .author, .periodical")]
-    .map((field) => field.textContent)
-    .join(" ")
-    .toLowerCase(),
-}));
+const papers = [...document.querySelectorAll(".publications ol.bibliography > li")].map((item) => {
+  const row = item.querySelector("[data-topics]");
+  return {
+    item,
+    topics: row ? row.dataset.topics.split(/\s+/) : [],
+    text: [...item.querySelectorAll(".title, .author, .periodical")]
+      .map((field) => field.textContent)
+      .join(" ")
+      .toLowerCase(),
+  };
+});
 
 function updatePapers() {
-  const key = location.hash.match(/^#topic=([\w-]+)$/)?.[1];
+  const match = location.hash.match(/^#topic=([\w-]+)$/);
+  const key = match && match[1];
   const topic = buttons.some((button) => button.dataset.topic === key) ? key : "all";
   const words = query.value.trim().toLowerCase().split(/\s+/);
   buttons.forEach((button) => {
