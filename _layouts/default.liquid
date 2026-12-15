@@ -17,6 +17,7 @@
 
   <!-- Body -->
   <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+    {% include contours.liquid %}
     <!-- Header -->
     {% include header.liquid %}
 
@@ -53,7 +54,7 @@
     <!-- JavaScripts -->
     {% include scripts/jquery.liquid %}
     {% include scripts/bootstrap.liquid %}
-    {% include scripts/masonry.liquid %}
+    {% unless page.research_page %}{% include scripts/masonry.liquid %}{% endunless %}
     {% include scripts/mermaid.liquid %}
     {% include scripts/diff2html.liquid %}
     {% include scripts/leaflet.liquid %}
@@ -64,7 +65,7 @@
     {% include scripts/typograms.liquid %}
     {% include scripts/misc.liquid %}
     {% include scripts/badges.liquid %}
-    {% include scripts/mathjax.liquid %}
+    {% unless page.research_page %}{% include scripts/mathjax.liquid %}{% endunless %}
     {% include scripts/pseudocode.liquid %}
     {% include scripts/analytics.liquid %}
     {% include scripts/progressBar.liquid %}

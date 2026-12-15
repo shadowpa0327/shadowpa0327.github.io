@@ -1,0 +1,12 @@
+<input id="paper-query" type="search" aria-label="Search publications" placeholder="Search by title, author, venue or year">
+<div class="topic-filter" role="group" aria-label="Filter publications by topic">
+  <button type="button" class="topic-btn active" data-topic="all">All</button>
+  {% for t in site.data.topics %}
+    <button type="button" class="topic-btn" data-topic="{{ t[0] }}">{{ t[1] }}</button>
+  {% endfor %}
+</div>
+<div class="filter-summary">
+  <span role="status" id="paper-count"></span>
+  <button type="button" id="clear-filters" hidden>Clear filters</button>
+</div>
+<script type="module" src="{{ '/assets/js/topic-filter.js' | relative_url | bust_file_cache }}"></script>
