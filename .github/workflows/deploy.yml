@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - "assets/**"
+      - "bin/check_layout.py"
+      - "_plugins/**"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -34,6 +36,8 @@ on:
       - main
     paths:
       - "assets/**"
+      - "bin/check_layout.py"
+      - "_plugins/**"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -97,10 +101,19 @@ jobs:
           export JEKYLL_ENV=production
           bundle exec jekyll build
           test -s _site/assets/img/my_pic2-480.webp
+      - name: Check desktop and mobile layouts without external services
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium --only-shell
+          python bin/check_layout.py "$RUNNER_TEMP/layout.json"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - name: Purge unused CSS 🧹
         run: |
-          npm install -g purgecss
+          npm install -g purgecss@9.1.0
           purgecss -c purgecss.config.js
+          python bin/check_layout.py "$RUNNER_TEMP/layout.json"
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

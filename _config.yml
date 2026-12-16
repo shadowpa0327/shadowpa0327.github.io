@@ -17,7 +17,7 @@ keywords: Chi-Chih Chang, Cornell, LLM inference, model compression, machine lea
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: cornell_seal_simple_web_b31b1b.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
-url: https://shadowpa0327.github.io # the base hostname & protocol for your site
+url: https://ccchang.info # the base hostname & protocol for your site
 baseurl:
 last_updated: True # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
@@ -286,7 +286,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt", "assets/js/search/*.js", "assets/libs/**/*"]
+  exclude: ["robots.txt", "assets/js/search/*.js", "assets/libs/**/*", "assets/third-party/**/*"]
   uglifier_args:
     harmony: true
 
