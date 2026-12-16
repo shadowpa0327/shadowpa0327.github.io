@@ -129,13 +129,13 @@ body.fixed-top-nav {
     align-self: start;
   }
   .availability {
-    border-left: 3px solid var(--global-theme-color);
+    color: #17645e;
+    border-left: 3px solid #24736b;
     padding-left: 12px;
     font-size: 1rem;
-    a {
-      white-space: nowrap;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    strong {
+      color: inherit;
+      font-weight: 600;
     }
   }
   .portrait {
