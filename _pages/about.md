@@ -17,4 +17,4 @@ I’m a third-year Ph.D. student in Electrical and Computer Engineering at Corne
 
 I design algorithms and systems to **make large language models faster and cheaper to run**, from datacenter GPUs to personal devices.
 
-I currently lead [Sharar](https://sharar-project.github.io/), where we build systems that let multiple AI agents run efficiently on a single desktop.
+I’m building [Sharar](https://sharar-project.github.io/) to make language models with billions of parameters run fast on desktop systems like the NVIDIA DGX Spark.
