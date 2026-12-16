@@ -129,8 +129,8 @@ body.fixed-top-nav {
     align-self: start;
   }
   .availability {
-    color: #17645e;
-    border-left: 3px solid #24736b;
+    color: var(--global-theme-color);
+    border-left: 3px solid currentColor;
     padding-left: 12px;
     font-size: 1rem;
     strong {
