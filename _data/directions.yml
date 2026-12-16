@@ -5,7 +5,7 @@
 - topic: rsi
   icon: refresh
   title: Self-improving systems
-  summary: Building AI agents that write, test, and refine their own cache compression algorithms.
+  summary: Building agents that test and refine their own approaches to cache compression and video understanding.
 - topic: systems
   icon: cpu
   title: Efficient inference
