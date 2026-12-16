@@ -128,6 +128,16 @@ body.fixed-top-nav {
   .intro-copy {
     align-self: start;
   }
+  .availability {
+    color: var(--global-theme-color);
+    border-left: 3px solid currentColor;
+    padding-left: 12px;
+    font-size: 1rem;
+    strong {
+      color: inherit;
+      font-weight: 600;
+    }
+  }
   .portrait {
     grid-area: 1 / 2 / 3 / 3;
     padding: 7px;
