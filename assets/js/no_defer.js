@@ -3,7 +3,7 @@ $(document).ready(function () {
   $("table").each(function () {
     //if (determineComputedTheme() == "dark") {
     //  $(this).addClass("table-dark");
-    //} else 
+    //} else
     if (true) {
       $(this).removeClass("table-dark");
     }

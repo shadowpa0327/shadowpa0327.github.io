@@ -1,0 +1,6 @@
+# Research topics used to tag papers in _bibliography/papers.bib (field: topics = {key1 key2}).
+# Order here is the order of the filter buttons on the publications page.
+compression: Compression
+rsi: Recursive Self-Improvement
+systems: Efficient Inference Systems
+hw: Hardware Acceleration

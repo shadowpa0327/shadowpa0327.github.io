@@ -1,20 +1,16 @@
+// Each publication can show one detail panel at a time.
+document.querySelectorAll(".publications .links button[aria-controls]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const expand = button.getAttribute("aria-expanded") !== "true";
+    button.parentElement.querySelectorAll("button[aria-controls]").forEach((other) => {
+      const open = other === button && expand;
+      other.setAttribute("aria-expanded", String(open));
+      document.getElementById(other.getAttribute("aria-controls")).classList.toggle("open", open);
+    });
+  });
+});
+
 $(document).ready(function () {
-  // add toggle functionality to abstract, award and bibtex buttons
-  $("a.abstract").click(function () {
-    $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
-  });
-  $("a.award").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
-  });
-  $("a.bibtex").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
-  });
   $("a").removeClass("waves-effect waves-light");
 
   // bootstrap-toc

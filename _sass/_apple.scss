@@ -1,0 +1,450 @@
+/*******************************************************************************
+ * Apple-inspired site style
+ * Loaded after the template's styles, so everything here overrides them.
+ * Palette and spacing follow apple.com: system font, near-black text,
+ * grey secondary text, light grey fills, a single red accent (Cornell red).
+ ******************************************************************************/
+
+$apple-text: #1d1d1f;
+$apple-secondary: #6e6e73;
+$apple-tertiary: #86868b;
+$apple-fill: #f5f5f7;
+$apple-fill-hover: #e8e8ed;
+$apple-hairline: #d2d2d7;
+$apple-link: #b31b1b; // Cornell red, close to the original theme color
+
+$dark-bg: #000;
+$dark-text: #f5f5f7;
+$dark-secondary: #a1a1a6;
+$dark-fill: #1d1d1f;
+$dark-fill-hover: #2c2c2e;
+$dark-hairline: #424245;
+$dark-link: #ff6b5e; // lighter red so links stay readable on black
+
+$font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+// ---------------------------------------------------------------- palette ---
+:root {
+  --global-bg-color: #fff;
+  --global-text-color: #{$apple-text};
+  --global-text-color-light: #{$apple-secondary};
+  --global-theme-color: #{$apple-link};
+  --global-hover-color: #{$apple-link};
+  --global-highlight-color: #{$apple-link};
+  --global-divider-color: #{$apple-hairline};
+  --global-footer-bg-color: #{$apple-fill};
+  --global-footer-text-color: #{$apple-secondary};
+  --global-footer-link-color: #{$apple-text};
+}
+
+html[data-theme="dark"] {
+  --global-bg-color: #{$dark-bg};
+  --global-text-color: #{$dark-text};
+  --global-text-color-light: #{$dark-secondary};
+  --global-theme-color: #{$dark-link};
+  --global-hover-color: #{$dark-link};
+  --global-highlight-color: #{$dark-link};
+  --global-divider-color: #{$dark-hairline};
+  --global-footer-bg-color: #{$dark-fill};
+  --global-footer-text-color: #{$dark-secondary};
+  --global-footer-link-color: #{$dark-text};
+}
+
+// ------------------------------------------------------------- typography ---
+body {
+  font-family: $font-text;
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.post-title {
+  font-family: $font-display;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: var(--global-theme-color);
+
+  &:hover {
+    color: var(--global-theme-color);
+    text-decoration: underline;
+  }
+}
+
+// Bold text inside a link keeps the link color (template forces strong to text color).
+a strong,
+a b {
+  color: inherit;
+}
+
+// ----------------------------------------------------------------- navbar ---
+.navbar {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 0.82rem;
+}
+
+.navbar.navbar-light {
+  .navbar-brand {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+
+    .font-weight-bold {
+      font-weight: 600 !important;
+    }
+  }
+
+  .navbar-nav .nav-item .nav-link {
+    color: rgba(0, 0, 0, 0.8);
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+
+    &:hover {
+      color: #000;
+      text-decoration: none;
+    }
+  }
+
+  .navbar-nav .nav-item.active > .nav-link {
+    color: #000;
+    font-weight: 600;
+  }
+}
+
+html[data-theme="dark"] .navbar {
+  background-color: rgba(22, 22, 23, 0.8) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+
+  .navbar-nav .nav-item .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .navbar-nav .nav-item .nav-link:hover,
+  .navbar-nav .nav-item.active > .nav-link {
+    color: #fff;
+  }
+}
+
+// ------------------------------------------------------------- about page ---
+.post-header {
+  .post-title {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+
+    span {
+      font-weight: 700;
+    }
+
+    // Second line (Chinese name) set lighter, like a subtitle.
+    br + span {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--global-text-color-light);
+      letter-spacing: 0;
+    }
+  }
+
+  .desc {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+  }
+}
+
+.profile img {
+  border-radius: 22px !important;
+  box-shadow: none !important;
+}
+
+.social {
+  margin-top: 1rem;
+
+  .contact-icons {
+    font-size: 1.5rem;
+
+    a {
+      margin-right: 0.6rem;
+
+      i::before {
+        color: var(--global-text-color-light);
+        transition: color 0.2s ease;
+      }
+
+      &:hover {
+        text-decoration: none;
+
+        i::before {
+          color: var(--global-text-color);
+        }
+      }
+    }
+  }
+
+  .contact-note {
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+// Section headings on the about page (About me, News, Selected publications).
+.post article > h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 3.25rem;
+  margin-bottom: 1rem;
+
+  a,
+  a:hover {
+    text-decoration: none;
+  }
+}
+
+.post article ul li::marker {
+  color: var(--global-text-color-light);
+}
+
+// --------------------------------------------------------- publications ---
+.publications {
+  h2.bibliography {
+    text-align: left;
+    color: var(--global-text-color);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    border-top: none;
+    padding-top: 0;
+    margin-top: 3rem;
+    margin-bottom: 1.25rem;
+  }
+
+  ol.bibliography li {
+    margin-bottom: 2.25rem;
+
+    .title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--global-text-color);
+    }
+
+    .author {
+      color: var(--global-text-color-light);
+      font-size: 0.88rem;
+
+      em {
+        color: var(--global-text-color);
+        font-style: normal;
+        font-weight: 600;
+      }
+
+      a {
+        border-bottom: none !important;
+      }
+    }
+
+    .periodical {
+      color: var(--global-text-color-light);
+      font-size: 0.88rem;
+
+      em {
+        color: var(--global-text-color-light);
+      }
+
+      .venue-short {
+        font-style: normal;
+        font-weight: 600;
+        color: var(--global-text-color);
+      }
+    }
+
+    .preview {
+      border-radius: 14px;
+      box-shadow: none !important;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: #fff;
+    }
+
+    .links a.btn {
+      border: none !important;
+      padding: 0 1rem 0 0;
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 400;
+      text-transform: none;
+      color: var(--global-theme-color) !important;
+      background: none !important;
+      box-shadow: none !important;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Topic filter: grey pills; selected pill is solid near-black (inverted in dark mode).
+.topic-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.5rem;
+
+  .topic-btn {
+    font-family: $font-text;
+    font-size: 0.82rem;
+    letter-spacing: -0.01em;
+    padding: 0.4rem 0.95rem;
+    border-radius: 980px;
+    border: none;
+    background: $apple-fill;
+    color: $apple-text;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      background: $apple-fill-hover;
+    }
+
+    &.active {
+      background: $apple-text;
+      color: #fff;
+    }
+  }
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.3rem 0 0.4rem;
+
+  .topic-chip {
+    font-size: 0.72rem;
+    line-height: 1.6;
+    padding: 0 0.6rem;
+    border-radius: 980px;
+    background: $apple-fill;
+    color: $apple-secondary;
+
+    &:hover {
+      text-decoration: none;
+      background: $apple-fill-hover;
+      color: $apple-text;
+    }
+  }
+}
+
+.topic-hidden {
+  display: none !important;
+}
+
+html[data-theme="dark"] {
+  .publications ol.bibliography li .preview {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .topic-filter .topic-btn {
+    background: $dark-fill;
+    color: $dark-text;
+
+    &:hover {
+      background: $dark-fill-hover;
+    }
+    &.active {
+      background: $dark-text;
+      color: #000;
+    }
+  }
+
+  .topics .topic-chip {
+    background: $dark-fill;
+    color: $dark-secondary;
+
+    &:hover {
+      background: $dark-fill-hover;
+      color: $dark-text;
+    }
+  }
+}
+
+// ----------------------------------------------------------------- footer ---
+footer.sticky-bottom,
+footer.fixed-bottom {
+  background-color: var(--global-footer-bg-color);
+  border-top: none;
+  color: var(--global-footer-text-color);
+  font-size: 0.75rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+
+  a {
+    color: var(--global-footer-link-color);
+  }
+}
+
+// ------------------------------------------------------------- refinements ---
+// Author line: no underlines; own name just bolder, "N more authors" plain.
+.publications ol.bibliography li .author,
+.publications .author {
+  em {
+    border-bottom: none !important;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--global-text-color);
+  }
+
+  .more-authors {
+    border-bottom: none !important;
+    color: var(--global-text-color-light);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--global-text-color);
+      text-decoration: underline;
+    }
+  }
+}
+
+// Venue line upright, not italic.
+.publications ol.bibliography li .periodical em {
+  font-style: normal;
+}
+
+// Thumbnails align with the title instead of floating in the middle.
+.publications ol.bibliography li .row > .abbr {
+  align-items: flex-start !important;
+  padding-top: 0.2rem;
+}
+
+.publications ol.bibliography li {
+  margin-bottom: 1.75rem;
+}
+
+// Less dead space between the header block and "About me".
+.post > br {
+  display: none;
+}
+
+.post article > h2:first-of-type {
+  margin-top: 2.5rem;
+}

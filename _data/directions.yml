@@ -1,0 +1,12 @@
+- topic: compression
+  icon: stack-2
+  title: Model compression
+  summary: Reducing the memory needed for model weights and the KV cache through quantization and low-rank methods.
+- topic: rsi
+  icon: refresh
+  title: Self-improving systems
+  summary: Building AI agents that write, test, and refine their own cache compression algorithms.
+- topic: systems
+  icon: cpu
+  title: Efficient inference
+  summary: Speeding up reasoning and AI agents with speculative decoding and unified memory.

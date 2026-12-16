@@ -1,0 +1,17 @@
+<div class="contours" aria-hidden="true">
+  <svg viewBox="0 0 1440 610" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="mist">
+        <stop stop-color="#be474b" stop-opacity=".35"/>
+        <stop offset=".31" stop-color="#be474b" stop-opacity=".025"/>
+        <stop offset=".55" stop-color="#456988" stop-opacity=".05"/>
+        <stop offset="1" stop-color="#456988" stop-opacity=".42"/>
+      </linearGradient>
+    </defs>
+    <g stroke="url(#mist)" stroke-width=".85">
+      {% for i in (0..25) %}
+        <path d="M-100 {{ i | times: 11 | plus: 180 }} C200 {{ i | times: 5 | plus: 320 }} 170 {{ i | times: 4 | plus: 610 }} 635 {{ i | times: 3 | plus: 470 }} S1130 {{ i | times: 14 | plus: 55 }} 1540 {{ i | times: 13 | plus: 85 }}"/>
+      {% endfor %}
+    </g>
+  </svg>
+</div>

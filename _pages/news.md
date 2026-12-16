@@ -1,6 +1,7 @@
 ---
+research_page: true
 layout: page
-title: news
+title: News
 permalink: /news/
 ---
 

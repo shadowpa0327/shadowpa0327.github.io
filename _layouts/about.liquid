@@ -1,87 +1,78 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.15}}px, (min-width: 576px)
-      30vw, 75vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}
-          </div>
-        {% endif %}
-      
-      </div>
-    {% endif %}
-
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span>{{ site.first_name }}</span> {{ site.middle_name }}
+{% assign linkedin_url = site.linkedin_username | prepend: 'https://www.linkedin.com/in/' %}
+<div class="research-home">
+  <header class="intro">
+    <div class="identity">
+      <h1>
+        {{ site.first_name }}
         {{ site.last_name }}
-        <br>
-        <span>{{ "張機智" }}</span>
-      {% else %}
-        {{ site.title }}
+        <span lang="zh-Hant">{{ site.chinese_name }}</span>
+      </h1>
+    </div>
+    <div class="portrait">
+      {% assign portrait = page.profile.image | prepend: 'assets/img/' %}
+      {% assign name = site.first_name | append: ' ' | append: site.last_name %}
+      {% include figure.liquid path=portrait loading="eager" sizes="(max-width: 700px) 25vw, 310px" alt=name %}
+    </div>
+    <div class="intro-copy">
+      {{ content }}
+      {% if page.social %}
+        <div class="profiles">
+          <a href="mailto:{{ site.email | encode_email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+          <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"
+            ><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a
+          >
+          <a href="https://github.com/{{ site.github_username }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+          <a href="{{ linkedin_url }}"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+        </div>
       {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
+    </div>
   </header>
-  <br>
 
-  <article>
-    <h2>About me</h2>
-    <div class="clearfix">{{ content }}</div>
+  <section id="research">
+    <div class="section-heading">
+      <h2>Research</h2>
+      <a href="{{ '/publications/' | relative_url }}">All publications →</a>
+    </div>
+    <div class="directions">
+      {% for area in site.data.directions %}
+        <a href="{{ '/publications/' | relative_url }}#topic={{ area.topic }}">
+          <i class="ti ti-{{ area.icon }}" aria-hidden="true"></i>
+          <h3>{{ area.title }}</h3>
+          <p>{{ area.summary }}</p>
+        </a>
+      {% endfor %}
+    </div>
+    <details>
+      <summary>Projects by research area</summary>
+      {% capture projects %}{% include project_list.md %}{% endcapture %}
+      {{ projects | markdownify }}
+    </details>
+  </section>
 
-    <!-- News -->
-    {% if page.news and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
-      </h2>
+  {% if page.news and site.announcements.enabled %}
+    <section>
+      <div class="section-heading">
+        <h2>News</h2>
+        <a href="{{ '/news/' | relative_url }}">All news →</a>
+      </div>
       {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if site.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected publications</a>
-      </h2>
+    </section>
+  {% endif %}
+  {% if page.selected_papers %}
+    <section>
+      <div class="section-heading">
+        <h2>Selected publications</h2>
+        <a href="{{ '/publications/' | relative_url }}">All publications →</a>
+      </div>
       {% include selected_papers.liquid %}
-    {% endif %}
-
-
-    {% if site.newsletter.enabled and site.footer_fixed %}
-      {% include scripts/newsletter.liquid center=true %}
-    {% endif %}
-  </article>
+    </section>
+  {% endif %}
+  <section>
+    <h2>Background</h2>
+    {% capture background %}{% include background.md %}{% endcapture %}
+    {{ background | markdownify }}
+  </section>
 </div>
