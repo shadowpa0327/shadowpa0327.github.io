@@ -128,6 +128,16 @@ body.fixed-top-nav {
   .intro-copy {
     align-self: start;
   }
+  .availability {
+    border-left: 3px solid var(--global-theme-color);
+    padding-left: 12px;
+    font-size: 1rem;
+    a {
+      white-space: nowrap;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
   .portrait {
     grid-area: 1 / 2 / 3 / 3;
     padding: 7px;

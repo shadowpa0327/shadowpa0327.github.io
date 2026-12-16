@@ -10,6 +10,9 @@ selected_papers: true
 social: true
 ---
 
+I’m on the job market for **full-time roles starting in May 2027**. [Get in touch](mailto:{{ site.email }}).
+{: .availability }
+
 I’m a third-year Ph.D. student in Electrical and Computer Engineering at Cornell University. I work in the [Computer System Laboratory](https://www.csl.cornell.edu/), advised by Prof. [Mohamed S. Abdelfattah](https://www.mohsaied.com/).
 
 I design algorithms and systems to **make large language models faster and cheaper to run**, from datacenter GPUs to personal devices.
