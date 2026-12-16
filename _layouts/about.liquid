@@ -70,9 +70,4 @@ layout: default
       {% include selected_papers.liquid %}
     </section>
   {% endif %}
-  <section>
-    <h2>Background</h2>
-    {% capture background %}{% include background.md %}{% endcapture %}
-    {{ background | markdownify }}
-  </section>
 </div>

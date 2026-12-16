@@ -1,3 +1,0 @@
-I earned my B.S. in Computer Science at National Yang Ming Chiao Tung University in Taiwan, where I worked with Prof. [Kai-Chiang Wu](https://www.cs.nycu.edu.tw/members/detail/kcw?locale=en). In my senior year, I interned remotely with Prof. [Luis Ceze](https://www.cs.washington.edu/people/faculty/luisceze) at the University of Washington, mentored by [Chien-Yu Lin](https://cylinbao.github.io/). I also collaborated with Prof. [Diana Marculescu](https://users.ece.utexas.edu/~dianam/) at UT Austin.
-
-I’m happy to discuss research and collaborations. Reach me by [email](mailto:{{ site.email }}) or [LinkedIn]({{ linkedin_url }}).
