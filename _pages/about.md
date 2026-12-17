@@ -2,6 +2,8 @@
 research_page: true
 layout: about
 title: About
+browser_title: Chi-Chih Chang | Cornell University
+meta_description: I’m a Ph.D. student at Cornell University studying efficient LLM inference. I’m building Sharar to run large language models on desktop computers.
 permalink: /
 profile:
   image: my_pic2.png
